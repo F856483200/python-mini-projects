@@ -2,20 +2,21 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-A collection of standalone Python games and creative drawings. Play Snake or decorate a rotating Christmas tree with your own photos.
+A collection of standalone Python games and creative drawings. Play Snake, decorate a rotating Christmas tree, or clear rows in Starfall.
 
 Personal blog: [ltomato.com](https://ltomato.com/)
 
 ## Projects
 
-| [Snake](#run-snake) | [Christmas Tree](#run-christmas-tree) |
-| :---: | :---: |
-| ![Snake turning and collecting food](assets/snake.gif) | ![Christmas tree rotating, scattering and regrouping](assets/christmas-tree.gif) |
+| [Snake](#run-snake) | [Christmas Tree](#run-christmas-tree) | [Starfall](#run-starfall) |
+| :---: | :---: | :---: |
+| ![Snake turning and collecting food](assets/snake.gif) | ![Christmas tree rotating, scattering and regrouping](assets/christmas-tree.gif) | ![Starfall pieces rotating, dropping and clearing a row](assets/starfall.gif) |
 
 | Project | Source | What you can learn |
 | --- | --- | --- |
 | 🐍 Snake | [snake.py](./snake.py) | Draw a grid in Tkinter, handle keyboard input, schedule movement, and detect collisions |
 | 🎄 Christmas Tree | [christmas_tree.py](./christmas_tree.py) | Animate 48,000 particles with NumPy and Pygame CE, add bloom, and display floating photos |
+| 🧱 Starfall (Tetris-inspired) | [starfall.py](./starfall.py) | Rotate falling pieces, preview their landing positions, and clear full rows in Pygame CE |
 
 ## Run Snake
 
@@ -67,3 +68,24 @@ python christmas_tree.py
 Press **Space** to scatter or regroup the particles, **← / →** to rotate, and **F11** to toggle fullscreen. **Esc** leaves fullscreen or closes the window.
 
 Add JPG, PNG or WebP pictures to `photos/` and restart. The tree displays up to eight pictures in filename order, cropped to squares. To keep personal photos outside the repository, use `--photos "path/to/album" --count 12` to choose a folder and set the limit.
+
+## Run Starfall
+
+Starfall is a falling-block puzzle game inspired by Tetris, built with Python and Pygame CE. The outline shows where the current piece will land, and the side panel previews the next piece.
+
+Use the [same virtual environment and requirements](#run-christmas-tree) as Christmas Tree. Run `.venv\Scripts\python.exe starfall.py` on Windows or `python starfall.py` in your activated environment on macOS or Linux.
+
+### Rules and controls
+
+Each set contains all seven tetrominoes (**I, O, T, S, Z, J, L**) in random order. Fill a horizontal row on the **9 × 15** board to clear it. Rows above it move down together, preserving gaps.
+
+Each row earns 100 points times the current level. You advance a level every five rows, and pieces fall faster up to a speed limit. The game ends when the next piece cannot enter the board.
+
+| Key | Action |
+| --- | --- |
+| `Space` | Start, drop instantly, resume, or play again after a loss |
+| `←` / `→` or `A` / `D` | Move sideways |
+| `↑` or `W` | Rotate clockwise |
+| `↓` or `S` | Move down one cell or hold to speed up |
+| `P` / `R` | Pause or resume / restart |
+| `F11` / `Esc` | Toggle fullscreen / exit fullscreen |
