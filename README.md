@@ -2,21 +2,24 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-A collection of standalone Python games and creative drawings. Play Snake, decorate a rotating Christmas tree, or clear rows in Starfall.
+A collection of standalone Python games and creative drawings. Play Snake, decorate a rotating Christmas tree, clear rows in Starfall, or merge tiles in Starcore.
 
 Personal blog: [ltomato.com](https://ltomato.com/)
 
 ## Projects
 
-| [Snake](#run-snake) | [Christmas Tree](#run-christmas-tree) | [Starfall](#run-starfall) |
-| :---: | :---: | :---: |
-| ![Snake turning and collecting food](assets/snake.gif) | ![Christmas tree rotating, scattering and regrouping](assets/christmas-tree.gif) | ![Starfall pieces rotating, dropping and clearing a row](assets/starfall.gif) |
+| [Snake](#run-snake) | [Christmas Tree](#run-christmas-tree) |
+| :---: | :---: |
+| ![Snake turning and collecting food](assets/snake.gif) | ![Christmas tree rotating, scattering and regrouping](assets/christmas-tree.gif) |
+| **[Starfall](#run-starfall)** | **[Starcore](#run-starcore)** |
+| ![Starfall pieces rotating, dropping and clearing a row](assets/starfall.gif) | ![Starcore tiles merging around the central star](assets/starcore.gif) |
 
 | Project | Source | What you can learn |
 | --- | --- | --- |
 | 🐍 Snake | [snake.py](./snake.py) | Draw a grid in Tkinter, handle keyboard input, schedule movement, and detect collisions |
 | 🎄 Christmas Tree | [christmas_tree.py](./christmas_tree.py) | Animate 48,000 particles with NumPy and Pygame CE, add bloom, and display floating photos |
 | 🧱 Starfall (Tetris-inspired) | [starfall.py](./starfall.py) | Rotate falling pieces, preview their landing positions, and clear full rows in Pygame CE |
+| ⭐ Starcore (2048-inspired) | [starcore.py](./starcore.py) | Slide and merge tiles around an obstacle, animate moves, and undo a turn |
 
 ## Run Snake
 
@@ -88,4 +91,18 @@ Each row earns 100 points times the current level. You advance a level every fiv
 | `↑` or `W` | Rotate clockwise |
 | `↓` or `S` | Move down one cell or hold to speed up |
 | `P` / `R` | Pause or resume / restart |
+| `F11` / `Esc` | Toggle fullscreen / exit fullscreen |
+
+## Run Starcore
+
+Use the [shared Python environment](#run-christmas-tree). Run `.venv\Scripts\python.exe starcore.py` on Windows or `python starcore.py` in your activated environment on macOS or Linux.
+
+Slide tiles on a **5 × 5** board to make **2048**. Equal tiles merge once per move. The central star blocks movement. Merging on one of the four gold-bordered cells doubles the points, not the tile value. Each valid move adds a 2 or 4. The round ends when no move is possible.
+
+| Control | Action |
+| --- | --- |
+| Arrow keys, `W A S D` or mouse drag | Slide in one direction |
+| `U` or `Backspace` | Undo the last move, even after a loss |
+| `Space` | Keep playing after reaching 2048 or restart after a loss |
+| `R` | Restart |
 | `F11` / `Esc` | Toggle fullscreen / exit fullscreen |
